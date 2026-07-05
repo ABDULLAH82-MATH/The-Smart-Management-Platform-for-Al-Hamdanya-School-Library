@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة مكتبة مدرسة الحمدانية الكبرى الخاصة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* --- المتغيرات والتصميم العام العصري المعدل --- */
+        :root {
+            --primary-color: #1e1b4b; /* كحلي عتيق فخم */
+            --secondary-color: #b45309; /* ذهبي ملكي دافئ / خردلي غني */
+            --accent-color: #f59e0b; /* عنبري مضيء */
+            --dark-color: #334155; /* رمادي دافئ مائل للأزرق للمتن */
+            --light-color: #f8fafc; /* خلفية الفراغات البيضاء */
+            --success-color: #047857; /* أخضر زمردي داكن للعمليات الناجحة */
+            --danger-color: #be123c; /* أحمر ياقوتي للتنبيهات */
+            --bg-body: #f4f4f5; /* لون الخلفية العامة للمنصة */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--dark-color);
+            padding-bottom: 90px; /* مساحة للشريط السفلي الثابت */
+            font-size: 1.1rem;
+        }
+
+        /* --- الهيدر المطور (العنوان في المنتصف والشعار في أقصى اليسار) --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #2e1065);
+            color: white;
+            padding: 40px 40px;
+            box-shadow: 0 4px 20px rgba(30, 27, 75, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الطبقة الزائفة لصورة الخلفية الشبه شفافة */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: var(--header-bg-img, none);
+            background-size: cover;
+            background-position: center;
+            opacity: var(--header-bg-opacity, 0.3);
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .header-content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* توزيع العناصر على الأطراف وبقاء الفراغات */
+            position: relative;
+            z-index: 2; /* لضمان ظهور المحتوى فوق الخلفية الشفافة */
+        }
+
+        /* حاوية وهمية يمين العنوان لضمان بقاء العنوان في المنتصف تماماً هندسياً */
+        .header-spacer {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        /* حركة العنوان الرئيسي الموازن في منتصف الشاشة */
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-align: center;
+            letter-spacing: -0.5px;
+            animation: glow-pulse 3.5s infinite alternate;
+            flex: 1; /* جعل العنوان يأخذ المساحة الوسطى كاملة */
+        }
+
+        /* تكبير حجم دائرة الشعار ودفعها في أقصى يسار الشاشة */
+        .school-logo {
+            width: 150px; 
+            height: 150px; 
+            object-fit: cover;
+            border-radius: 50%; 
+            border: 6px solid var(--accent-color); 
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            box-shadow: 0 12px 30px -3px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            text-align: center;
+            padding: 15px;
+            margin-right: auto; /* دفع الشعار لأقصى اليسار في اتجاه الـ RTL */
+        }
+
+        .school-logo:hover {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        @keyframes glow-pulse {
+            0% { text-shadow: 0 0 10px rgba(245, 158, 11, 0.3), 2px 2px 8px rgba(0,0,0,0.4); transform: scale(1); }
+            100% { text-shadow: 0 0 25px var(--accent-color), 2px 2px 12px rgba(0,0,0,0.5); transform: scale(1.01); }
+        }
+
+        /* --- شريط الأيقونات والتنقل الأفقي الموحد بجانب بعضها --- */
+        .nav-bar {
+            background-color: white;
+            padding: 15px 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center; 
+            gap: 12px;
+            flex-wrap: nowrap; /* منع الالتفاف للحفاظ على الصف الأفقي بجانب بعضها */
+            overflow-x: auto; /* إتاحة التمرير الأفقي السلس في الشاشات الصغيرة جداً */
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--dark-color);
+            white-space: nowrap; /* إجبار النصوص على عدم الانقسام للحفاظ على الاستقامة */
+            flex: 1; /* جعل الأزرار تتوزع بالتساوي */
+            justify-content: center;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover i {
+            transform: scale(1.2) rotate(-8deg);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(180, 83, 9, 0.3);
+            border-color: transparent;
+        }
+
+        .nav-item:hover i, .nav-item.active i {
+            color: white;
+        }
+
+        /* --- الحاويات والصفحات --- */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); filter: blur(2px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        /* --- مكونات الشاشة الرئيسية --- */
+        .director-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+            border-right: 6px solid var(--secondary-color);
+        }
+
+        .director-img-wrapper, .source-img-wrapper {
+            flex: 0 0 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #e2e8f0;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .director-section:hover .director-img-wrapper {
+            transform: scale(1.03);
+            border-color: var(--accent-color);
+        }
+
+        .director-img-wrapper img, .source-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .director-text {
+            flex: 1;
+        }
+
+        .director-text h2 {
+            color: var(--primary-color);
+            font-size: 1.9rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .director-text p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--dark-color);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        /* تنسيق شبكة الرسوم البيانية المخصصة لصفحة الإحصاءات الجديدة */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+        }
+
+        .chart-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-top-color: var(--secondary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        .card h3 i {
+            color: var(--secondary-color);
+        }
+
+        .stats-list, .activity-list {
+            list-style: none;
+        }
+
+        .stats-list li, .activity-list li {
+            padding: 14px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+            color: var(--dark-color);
+        }
+
+        .stats-list li strong {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+        }
+
+        .stats-item-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .source-manager-profile {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .source-manager-profile h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .source-img-wrapper {
+            flex: 0 0 100px;
+            height: 100px;
+            border-width: 2px;
+        }
+
+        /* --- النماذج والجداول (الكتب والإعارات) --- */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        input, select, textarea {
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            outline: none;
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.15);
+            background-color: #fff;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active { transform: scale(0.98); }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: #2e1065; }
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-success:hover { background-color: #065f46; }
+        .btn-danger { background-color: var(--danger-color); color: white; }
+        .btn-danger:hover { background-color: #9f1239; }
+        .btn-warning { background-color: var(--secondary-color); color: white; }
+        .btn-warning:hover { background-color: #92400e; }
+        .btn-info { background-color: #0284c7; color: white; }
+        .btn-info:hover { background-color: #0369a1; }
+
+        /* قوائم الاقتراحات الذكية */
+        .autocomplete-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 14px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f1f5f9;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* الجداول المنظمة */
+        .table-responsive {
+            overflow-x: auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 1.15rem;
+        }
+
+        th, td {
+            padding: 20px 18px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+        }
+
+        tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* شارات الحالة المحدثة */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .badge-success { background-color: #d1fae5; color: #065f46; }
+        .badge-danger { background-color: #fee2e2; color: #991b1b; }
+        .badge-warning { background-color: #fef3c7; color: #92400e; }
+
+        /* --- الشريط السفلي الثابت والمتحرك --- */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: linear-gradient(90deg, #1e1b4b, #2e1065, #1e1b4b);
+            background-size: 200% 100%;
+            animation: gradientMove 8s linear infinite;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            font-size: 1.15rem;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .footer-content a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-content a:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* ------------------------------------------------------------- */
+        /* قواعد التنسيق المخصصة للطباعة الفورية في صفحة واحدة مخصصة ذات هوامش صغيرة */
+        /* ------------------------------------------------------------- */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                padding-bottom: 0 !important;
+                font-size: 10pt !important;
+            }
+            header, nav, footer, .form-container, .btn-group, th:last-child, td:last-child, .nav-bar {
+                display: none !important; /* إخفاء العناصر غير الضرورية عند الطباعة */
+            }
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .page {
+                display: none !important;
+            }
+            #books-page {
+                display: block !important; /* فرض إظهار صفحة الكتب فقط */
+            }
+            .table-responsive {
+                box-shadow: none !important;
+                border: none !important;
+                overflow: visible !important;
+            }
+            table {
+                width: 100% !important;
+                border: 1px solid #000 !important;
+                font-size: 10pt !important;
+            }
+            th, td {
+                padding: 8px 6px !important; /* هوامش ضيقة لتلائم صفحة واحدة */
+                border: 1px solid #ccc !important;
+                color: black !important;
+            }
+            th {
+                background-color: #f2f2f2 !important;
+                color: black !important;
+            }
+            /* تحديد هوامش الصفحة صغيرة جداً للطباعة المنسقة */
+            @page {
+                size: A4 portrait;
+                margin: 0.8cm !important;
+            }
+            /* إضافة عنوان علوي للطباعة فقط */
+            .print-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 15px;
+                border-bottom: 2px solid #000;
+                padding-bottom: 5px;
+            }
+        }
+        .print-header {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="header-content-wrapper">
+            <div class="header-spacer"></div>
+            <h1 class="main-title" id="display-platform-title">مكتبة مدرسة الحمدانية الكبرى الخاصة</h1>
+            <div id="school-logo-container">
+                <div class="school-logo" id="logo-preview-header">شعار المدرسة</div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchPage('home-page')">
+            <i class="fas fa-home"></i>
+            <span>الشاشة الرئيسية</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('books-page')">
+            <i class="fas fa-book"></i>
+            <span>تحميل وإدارة الكتب</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('borrow-page')">
+            <i class="fas fa-hand-holding-heart"></i>
+            <span>إعارة الكتب</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('return-page')">
+            <i class="fas fa-undo-alt"></i>
+            <span>إرجاع الكتب</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('stats-page')">
+            <i class="fas fa-chart-pie"></i>
+            <span>إحصاءات الكتب والرسوم البيانية</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('admin-page')">
+            <i class="fas fa-cogs"></i>
+            <span>لوحة التحكم</span>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="home-page" class="page active">
+            <div class="director-section">
+                <div class="director-text">
+                    <h2 id="display-director-title">كلمة مدير المدرسة عن أهمية المكتبة والقراءة</h2>
+                    <p id="display-director-speech">جاري تحميل كلمة المدير...</p>
+                </div>
+                <div class="director-img-wrapper" id="director-img-wrapper-box">
+                    <img id="display-director-img" src="" alt="صورة مدير المدرسة" style="display:none;">
+                    <i class="fas fa-user-tie fa-5x" id="default-director-icon" style="color: #cbd5e1;"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> ملخص سريع لأقسام المكتبة</h3>
+                    <ul class="stats-list" id="home-quick-stats-list">
+                        <li><span class="stats-item-title"><i class="fas fa-chart-line" style="color:var(--secondary-color);"></i> العلمية</span> <strong>0 كتاب</strong></li>
+                        <li><span class="stats-item-title"><i class="fas fa-chart-pie" style="color:var(--secondary-color);"></i> الأدبية</span> <strong>0 كتاب</strong></li>
+                        <li><span class="stats-item-title"><i class="fas fa-chart-area" style="color:var(--secondary-color);"></i> التربوية</span> <strong>0 كتاب</strong></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-calendar-star"></i> أنشطة وفعاليات المكتبة</h3>
+                    <div id="display-activities-content">
+                        <p>لا توجد فعاليات مدرجة حالياً. يمكنك إضافتها من لوحة التحكم.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-id-card"></i> مسؤول مصادر التعلم</h3>
+                    <div class="source-manager-profile">
+                        <div class="source-img-wrapper" id="source-img-wrapper-box">
+                            <img id="display-source-img" src="" alt="مسؤول مصادر التعلم" style="display:none;">
+                            <i class="fas fa-user-graduate fa-3x" id="default-source-icon" style="color: #cbd5e1;"></i>
+                        </div>
+                        <div>
+                            <h4 id="display-source-name">الأستاذ الفاضل</h4>
+                            <p id="display-source-bio" style="font-size:1rem; color:#64748b;">يُشرف على تنظيم وتطوير المحتوى المعرفي للمكتبة ومساعدة الطلاب.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="stats-page" class="page">
+            <div class="form-container" style="margin-bottom: 0;">
+                <h2 style="margin-bottom:20px; color:var(--primary-color);"><i class="fas fa-chart-pie"></i> إحصائيات الكتب في المكتبة حسب الأقسام والرسوم التوضيحية</h2>
+                <p style="color:#64748b; margin-bottom: 20px;">شاشة ذكية لعرض التقارير الهيكلية والنسب المئوية لحجم المخزون المعرفي بالأقسام فورياً.</p>
+                
+                <div class="table-responsive" style="box-shadow: none; border: 1px solid #e2e8f0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم القسم الإداري</th>
+                                <th>إجمالي عدد الكتب المتاحة</th>
+                                <th>الحالة التشغيلية للقسم</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stats-table-detailed-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <h4><i class="fas fa-chart-pie" style="color: var(--secondary-color);"></i> الرسم البياني الدائري (النسب المئوية للكتب)</h4>
+                        <div class="chart-container">
+                            <canvas id="pieChartCanvas"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <h4><i class="fas fa-chart-bar" style="color: #0284c7;"></i> الرسم البياني التوضيحي بالأعمدة (أعداد الكتب)</h4>
+                        <div class="chart-container">
+                            <canvas id="barChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="books-page" class="page">
+            <div class="print-header">
+                <h2 style="margin-bottom: 5px;">مدرسة الحمدانية الكبرى الخاصة</h2>
+                <h3>سجل التقرير الشامل لجميع الكتب المدرجة بالمكتبة</h3>
+                <p style="font-size: 12px; margin-top: 5px;">تاريخ استخراج التقرير: 2026-06-29</p>
+            </div>
+
+            <div class="form-container">
+                <h2 style="margin-bottom:20px; color:var(--primary-color);"><i class="fas fa-book-medical"></i> إدارة وإدخل الكتب</h2>
+                <form id="book-form">
+                    <input type="hidden" id="book-edit-id" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>القسم</label>
+                            <select id="book-category" required>
+                                <option value="العلمية">العلمية</option>
+                                <option value="الأدبية">الأدبية</option>
+                                <option value="التربوية">التربوية</option>
+                                <option value="قصص وروايات">قصص وروايات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم تصنيف الكتاب</label>
+                            <input type="text" id="book-classification" required placeholder="مثال: 813.5">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الكتاب</label>
+                            <input type="text" id="book-title" required placeholder="أدخل العنوان الكامل">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المؤلف</label>
+                            <input type="text" id="book-author" required placeholder="اسم المؤلف">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ النشر</label>
+                            <input type="date" id="book-pub-date" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>ملخص محتوى الكتاب</label>
+                            <textarea id="book-summary" rows="3" placeholder="نبذة مختصرة عن محتويات الكتاب ووحداته..."></textarea>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-success" id="btn-save-book">حفظ الكتاب الجديد <i class="fas fa-plus"></i></button>
+                        <button type="button" class="btn-info" onclick="printBooksInventory()">طباعة سجل الكتب المنسق <i class="fas fa-print"></i></button>
+                        <button type="button" class="btn-danger" id="btn-cancel-book-edit" style="display:none;" onclick="resetBookForm()">إلغاء التعديل</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم التصنيف</th>
+                            <th>اسم الكتاب</th>
+                            <th>القسم</th>
+                            <th>المؤلف</th>
+                            <th>تاريخ النشر</th>
+                            <th>العمليات الإدارية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="borrow-page" class="page">
+            <div class="form-container">
+                <h2 style="margin-bottom:20px; color:var(--primary-color);"><i class="fas fa-share-square"></i> نظام إعارة الكتب الذكي</h2>
+                <form id="borrow-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>نوع المستعير</label>
+                            <select id="borrower-type" required>
+                                <option value="طالب">طالب</option>
+                                <option value="طالبة">طالبة</option>
+                                <option value="معلم">معلم</option>
+                                <option value="معلمة">معلمة</option>
+                                <option value="إداري">إداري</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المستعير</label>
+                            <input type="text" id="borrower-name" required placeholder="الاسم ثلاثي">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الكتاب (بحث ذكي بالآلي)</label>
+                            <input type="text" id="borrow-book-title" autocomplete="off" oninput="handleBookSearch(this.value)" required placeholder="اكتب أول حرف للبحث...">
+                            <div id="search-suggestions" class="autocomplete-suggestions" style="display:none;"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>قسم الكتاب</label>
+                            <input type="text" id="borrow-book-cat" readonly placeholder="سيملأ تلقائياً">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم التصنيف</label>
+                            <input type="text" id="borrow-classification" readonly placeholder="سيملأ تلقائياً">
+                        </div>
+                        <div class="form-group">
+                            <label>المؤلف</label>
+                            <input type="text" id="borrow-author" readonly placeholder="سيملأ تلقائياً">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الإستعارة</label>
+                            <input type="date" id="borrow-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">إتمام عملية الإعارة <i class="fas fa-check-circle"></i></button>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المستعير (الفئة)</th>
+                            <th>الكتاب</th>
+                            <th>تاريخ الإستعارة</th>
+                            <th>المدة المتبقية</th>
+                            <th>الحالة والالتزام</th>
+                        </tr>
+                    </thead>
+                    <tbody id="borrow-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="return-page" class="page">
+            <div class="form-container">
+                <h2 style="margin-bottom:20px; color:var(--primary-color);"><i class="fas fa-undo-alt"></i> معالجة إرجاع الكتب المستعارة</h2>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>اختر الإعارة النشطة لإرجاعها</label>
+                        <select id="return-select-borrow" onchange="loadReturnDetails()">
+                            <option value="">-- اختر اسم المستعير والكتاب المستعار --</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="return-details-card" style="display:none; background:#f8fafc; border:2px dashed #cbd5e1; padding:20px; border-radius:10px; margin-bottom:20px;">
+                    <h4 style="color:var(--primary-color); margin-bottom:10px;">ملخص بيانات العملية المراد إغلاقها:</h4>
+                    <p><strong>اسم المستعير:</strong> <span id="ret-name">-</span></p>
+                    <p><strong>اسم الكتاب:</strong> <span id="ret-book">-</span></p>
+                    <p><strong>تاريخ الإستعارة المعتمد:</strong> <span id="ret-date">-</span></p>
+                </div>
+
+                <button type="button" class="btn-warning" onclick="processBookReturn()">تثبيت إرجاع الكتاب وإغلاق السجل</button>
+            </div>
+        </div>
+
+        <div id="admin-page" class="page">
+            <div id="admin-login-box" class="form-container" style="max-width: 500px; margin: 40px auto;">
+                <h2 style="margin-bottom:20px; color:var(--primary-color); text-align: center;"><i class="fas fa-lock"></i> تسجيل الدخول للوحة التحكم</h2>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="admin-username" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="admin-password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="button" class="btn-primary" style="width: 100%;" onclick="checkAdminAccess()">دخول <i class="fas fa-sign-in-alt"></i></button>
+            </div>
+
+            <div id="admin-settings-content" style="display: none;">
+                <div class="form-container">
+                    <h2 style="margin-bottom:20px; color:var(--primary-color);"><i class="fas fa-sliders-h"></i> إعدادات المنصة ومحتوى الشاشة الرئيسية</h2>
+                    
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-right: 4px solid var(--primary-color);">
+                        <h3 style="margin-bottom: 15px; color: var(--primary-color); display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-university"></i> الهوية البصرية وشعار المدرسة
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>رابط صورة شعار المدرسة</label>
+                                <input type="url" id="input-logo-url" placeholder="أدخل رابط URL للصورة الافتراضية هنا..." oninput="updateImagesPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط صورة خلفية العنوان (Header)</label>
+                                <input type="url" id="input-header-bg-url" placeholder="أدخل رابط URL لصورة خلفية الهيدر هنا..." oninput="updateImagesPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>درجة شفافية صورة الخلفية</label>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="range" id="input-header-bg-opacity" min="0" max="1" value="0.3" step="0.05" style="flex: 1;" oninput="updateImagesPreview()">
+                                    <span id="header-bg-opacity-value" style="font-weight: bold; min-width: 50px;">0.3</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>تعديل اسم المنصة الرئيسي</label>
+                                <input type="text" id="input-platform-title" value="مكتبة مدرسة الحمدانية الكبرى الخاصة">
+                            </div>
+                            <div class="form-group">
+                                <label>تعديل حجم الشعار (عرض وارتفاع بالبكسل)</label>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="range" id="input-logo-size" min="50" max="250" value="150" step="5" style="flex: 1;" oninput="updateImagesPreview()">
+                                    <span id="logo-size-value" style="font-weight: bold; min-width: 50px;">150px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-right: 4px solid var(--secondary-color);">
+                        <h3 style="margin-bottom: 15px; color: var(--secondary-color); display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user-tie"></i> إعدادات كلمة إدارة المدرسة
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>عنوان المقال</label>
+                                <input type="text" id="input-director-title" value="كلمة مدير المدرسة عن أهمية المكتبة والقراءة">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط صورة مدير المدرسة</label>
+                                <input type="url" id="input-director-url" placeholder="أدخل رابط URL لصورة المدير هنا..." oninput="updateImagesPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>تعديل حجم صورة المدير (بالبكسل)</label>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="range" id="input-director-size" min="80" max="300" value="180" step="5" style="flex: 1;" oninput="updateImagesPreview()">
+                                    <span id="director-size-value" style="font-weight: bold; min-width: 50px;">180px</span>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>نص مقال وكلمة المدير</label>
+                                <textarea id="input-director-speech" rows="3">إن القراءة هي مفتاح المعرفة وغذاء الروح، ومن هذا المنطلق تسعى مدرسة الحمدانية الكبرى الخاصة لتوفير بيئة تعليمية ذكية ومثمرة لأبنائنا الطلبة عبر هذه المنصة الرقمية التي تسهل الوصول إلى منابع العلم والمعرفة لتبني جيلاً قارئاً ومبدعاً.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-right: 4px solid var(--accent-color);">
+                        <h3 style="margin-bottom: 15px; color: var(--secondary-color); display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-users-cog"></i> مسؤول مصادر التعلم والفعاليات
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>اسم مسؤول مصادر التعلم</label>
+                                <input type="text" id="input-source-name" value="الأستاذ الفاضل">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط صورة مسؤول المصادر</label>
+                                <input type="url" id="input-source-url" placeholder="أدخل رابط URL لصورة مسؤول المصادر هنا..." oninput="updateImagesPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>تعديل حجم صورة مسؤول المصادر (بالبكسل)</label>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="range" id="input-source-size" min="60" max="200" value="100" step="5" style="flex: 1;" oninput="updateImagesPreview()">
+                                    <span id="source-size-value" style="font-weight: bold; min-width: 50px;">100px</span>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>نبذة ومحتوى مسؤول المصادر</label>
+                                <textarea id="input-source-bio" rows="2">يُشرف على تنظيم وتطوير المحتوى المعرفي للمكتبة ومساعدة الطلاب.</textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>أنشطة وفعاليات المكتبة (اكتب كل نشاط في سطر منفصل)</label>
+                                <textarea id="input-activities" rows="3">مسابقة فارس القراءة الأسبوعية.&#10;معرض الكتاب السنوي للمدرسة بالمبنى الرئيسي.&#10;ورشة عمل القراءة الذكية والتلخيص الإبداعي.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn-primary" onclick="saveAdminSettings()">تحديث بيانات الشاشة الرئيسية بالكامل <i class="fas fa-save"></i></button>
+                        <button type="button" class="btn-danger" onclick="logoutAdmin()">خروج من لوحة التحكم <i class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <span>تم تصميم وتطوير المنصة بواسطة </span>
+            <a href="https://wa.me/971561636326" target="_blank">
+                <i class="fab fa-whatsapp"></i> أ. عبدالله الدهيسات (0561636326)
+            </a>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDy_vDqVo_5PQn8PI8IjWdx-NE6KUuUQJ4",
+            authDomain: "library-management-platf-1d882.firebaseapp.com",
+            projectId: "library-management-platf-1d882",
+            storageBucket: "library-management-platf-1d882.firebasestorage.app",
+            messagingSenderId: "275861149776",
+            appId: "1:275861149776:web:979cd9c92c2193171b1955"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // متغيرات قواعد البيانات العامة المربوطة بـ Firebase
+        window.DB_BOOKS = [];
+        window.DB_BORROWS = [];
+
+        // متغيرات الرسوم البيانية
+        let pieChartInstance = null;
+        let barChartInstance = null;
+
+        // 1. الاستماع الحي والدائم لإعدادات لوحة التحكم ومحتوى الصفحة الرئيسية
+        const configDocRef = doc(db, "system_settings", "main_config");
+        onSnapshot(configDocRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                
+                // تحديث واجهة المستخدم فورياً
+                document.getElementById('display-platform-title').innerText = data.platformTitle || 'مكتبة مدرسة الحمدانية الكبرى الخاصة';
+                document.getElementById('display-director-title').innerText = data.directorTitle || '';
+                document.getElementById('display-director-speech').innerText = data.directorSpeech || '';
+                document.getElementById('display-source-name').innerText = data.sourceName || '';
+                document.getElementById('display-source-bio').innerText = data.sourceBio || '';
+
+                // تحديث حقول الإدخال في لوحة التحكم حتى لا تضيع أثناء التصفح
+                document.getElementById('input-platform-title').value = data.platformTitle || '';
+                document.getElementById('input-director-title').value = data.directorTitle || '';
+                document.getElementById('input-director-speech').value = data.directorSpeech || '';
+                document.getElementById('input-source-name').value = data.sourceName || '';
+                document.getElementById('input-source-bio').value = data.sourceBio || '';
+                document.getElementById('input-activities').value = data.activities || '';
+
+                document.getElementById('input-logo-url').value = data.logoUrl || '';
+                document.getElementById('input-header-bg-url').value = data.headerBgUrl || '';
+                document.getElementById('input-logo-size').value = data.logoSize || '150';
+                document.getElementById('input-header-bg-opacity').value = data.headerBgOpacity || '0.3';
+                document.getElementById('input-director-url').value = data.directorUrl || '';
+                document.getElementById('input-director-size').value = data.directorSize || '180';
+                document.getElementById('input-source-url').value = data.sourceUrl || '';
+                document.getElementById('input-source-size').value = data.sourceSize || '100';
+
+                updateImagesPreview();
+                parseActivitiesDisplay();
+            } else {
+                // إنشاء مستند افتراضي إذا كانت قاعدة البيانات فارغة لأول مرة
+                setDoc(configDocRef, {
+                    platformTitle: "مكتبة مدرسة الحمدانية الكبرى الخاصة",
+                    directorTitle: "كلمة مدير المدرسة عن أهمية المكتبة والقراءة",
+                    directorSpeech: "إن القراءة هي مفتاح المعرفة وغذاء الروح، ومن هذا المنطلق تسعى مدرسة الحمدانية الكبرى الخاصة لتوفير بيئة تعليمية ذكية ومثمرة لأبنائنا الطلبة عبر هذه المنصة الرقمية التي تسهل الوصول إلى منابع العلم والمعرفة لتبني جيلاً قارئاً ومبدعاً.",
+                    sourceName: "الأستاذ الفاضل",
+                    sourceBio: "يُشرف على تنظيم وتطوير المحتوى المعرفي للمكتبة ومساعدة الطلاب.",
+                    activities: "مسابقة فارس القراءة الأسبوعية.\nمعرض الكتاب السنوي للمدرسة بالمبنى الرئيسي.\nورشة عمل القراءة الذكية والتلخيص الإبداعي.",
+                    logoUrl: "", headerBgUrl: "", logoSize: "150", headerBgOpacity: "0.3", directorUrl: "", directorSize: "180", sourceUrl: "", sourceSize: "100"
+                });
+            }
+        });
+
+        // 2. المزامنة الحية لجدول الكتب من Firestore
+        onSnapshot(collection(db, "books"), (querySnapshot) => {
+            window.DB_BOOKS = [];
+            querySnapshot.forEach((doc) => {
+                let bookData = doc.data();
+                bookData.firestoreId = doc.id; // الاحتفاظ بمعرف المستند للحذف والتعديل
+                window.DB_BOOKS.push(bookData);
+            });
+            renderBooks();
+            updateHomeStats();
+        });
+
+        // 3. المزامنة الحية لجدول الإعارات من Firestore
+        onSnapshot(collection(db, "borrows"), (querySnapshot) => {
+            window.DB_BORROWS = [];
+            querySnapshot.forEach((doc) => {
+                let borrowData = doc.data();
+                borrowData.firestoreId = doc.id;
+                window.DB_BORROWS.push(borrowData);
+            });
+            renderBorrows();
+        });
+
+        // تصدير الدوال الهامة لتصبح متاحة عبر النطاق العام للـ HTML القديم
+        window.saveAdminSettings = async function() {
+            try {
+                await setDoc(configDocRef, {
+                    platformTitle: document.getElementById('input-platform-title').value,
+                    directorTitle: document.getElementById('input-director-title').value,
+                    directorSpeech: document.getElementById('input-director-speech').value,
+                    sourceName: document.getElementById('input-source-name').value,
+                    sourceBio: document.getElementById('input-source-bio').value,
+                    activities: document.getElementById('input-activities').value,
+                    logoUrl: document.getElementById('input-logo-url').value,
+                    headerBgUrl: document.getElementById('input-header-bg-url').value,
+                    logoSize: document.getElementById('input-logo-size').value,
+                    headerBgOpacity: document.getElementById('input-header-bg-opacity').value,
+                    directorUrl: document.getElementById('input-director-url').value,
+                    directorSize: document.getElementById('input-director-size').value,
+                    sourceUrl: document.getElementById('input-source-url').value,
+                    sourceSize: document.getElementById('input-source-size').value
+                });
+                alert("تم مزامنة وتحديث كافة محتويات الشاشة الرئيسية سحابياً وعلى جميع الأجهزة المفتوحة بنجاح!");
+                switchPage('home-page');
+            } catch (error) {
+                console.error("Error updating settings: ", error);
+                alert("حدث خطأ أثناء الحفظ السحابي، يرجى التحقق من الصلاحيات.");
+            }
+        };
+
+        // معالجة وحفظ واستبدال الكتب في الفايربيس
+        document.getElementById('book-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const fId = document.getElementById('book-edit-id').value;
+            const bookData = {
+                category: document.getElementById('book-category').value,
+                classification: document.getElementById('book-classification').value,
+                title: document.getElementById('book-title').value,
+                author: document.getElementById('book-author').value,
+                date: document.getElementById('book-pub-date').value,
+                summary: document.getElementById('book-summary').value
+            };
+
+            if(fId === "") {
+                bookData.id = Date.now();
+                await addDoc(collection(db, "books"), bookData);
+            } else {
+                await updateDoc(doc(db, "books", fId), bookData);
+            }
+            resetBookForm();
+        });
+
+        window.deleteBook = async function(index) {
+            if(confirm("هل أنت متأكد من حذف بيانات هذا الكتاب نهائياً من سجلات المدرسة؟")) {
+                const book = window.DB_BOOKS[index];
+                if(book.firestoreId) {
+                    await deleteDoc(doc(db, "books", book.firestoreId));
+                }
+            }
+        };
+
+        // معالجة الإعارات سحابياً
+        document.getElementById('borrow-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const newBorrow = {
+                id: Date.now(),
+                borrowerType: document.getElementById('borrower-type').value,
+                borrowerName: document.getElementById('borrower-name').value,
+                bookTitle: document.getElementById('borrow-book-title').value,
+                category: document.getElementById('borrow-book-cat').value || "غير محدد",
+                classification: document.getElementById('borrow-classification').value || "غير محدد",
+                author: document.getElementById('borrow-author').value || "غير محدد",
+                borrowDate: document.getElementById('borrow-date').value
+            };
+            
+            await addDoc(collection(db, "borrows"), newBorrow);
+            document.getElementById('borrow-form').reset();
+            alert("تم تسجيل عملية الإعارة وبدء العداد الذكي التنازلي سحابياً!");
+        });
+
+        window.processBookReturn = async function() {
+            const idx = document.getElementById('return-select-borrow').value;
+            if(idx === "") {
+                alert("برجاء اختيار معاملة إعارة نشطة أولاً لإتمام الإرجاع.");
+                return;
+            }
+            const borrow = window.DB_BORROWS[idx];
+            if(borrow.firestoreId) {
+                await deleteDoc(doc(db, "borrows", borrow.firestoreId));
+                document.getElementById('return-details-card').style.display = 'none';
+                document.getElementById('return-select-borrow').value = "";
+                alert("تم إرجاع الكتاب بنجاح وإغلاق السجل السحابي.");
+            }
+        };
+
+        // دالة إنشاء وتحديث الرسوم البيانية التفاعلية (الدائري والأعمدة) في الصفحة المستقلة
+        window.initAndRenderCharts = function() {
+            const counts = { 'العلمية': 0, 'الأدبية': 0, 'التربوية': 0, 'قصص وروايات': 0 };
+            window.DB_BOOKS.forEach(b => {
+                if(counts[b.category] !== undefined) counts[b.category]++;
+            });
+
+            const categoriesLabels = ['الكتب العلمية', 'الكتب الأدبية', 'الدراسات التربوية', 'قصص وروايات'];
+            const dataValues = [counts['العلمية'], counts['الأدبية'], counts['التربوية'], counts['قصص وروايات']];
+            const chartColors = ['#1e1b4b', '#b45309', '#f59e0b', '#0284c7'];
+
+            if(pieChartInstance) pieChartInstance.destroy();
+            if(barChartInstance) barChartInstance.destroy();
+
+            const ctxPie = document.getElementById('pieChartCanvas').getContext('2d');
+            pieChartInstance = new Chart(ctxPie, {
+                type: 'pie',
+                data: {
+                    labels: categoriesLabels,
+                    datasets: [{ data: dataValues, backgroundColor: chartColors, borderWidth: 2, borderColor: '#ffffff' }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Cairo', size: 12 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let sum = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    let value = context.raw;
+                                    let percentage = sum > 0 ? ((value / sum) * 100).toFixed(1) + "%" : "0%";
+                                    return ` ${context.label}: ${value} كتاب (${percentage})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxBar = document.getElementById('barChartCanvas').getContext('2d');
+            barChartInstance = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: categoriesLabels,
+                    datasets: [{ label: 'عدد الكتب بالأقسام', data: dataValues, backgroundColor: chartColors, borderRadius: 6 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'Cairo' } } },
+                        x: { ticks: { font: { family: 'Cairo' } } }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script>
+        function checkAdminAccess() {
+            const user = document.getElementById('admin-username').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            if (user === 'abdullah82' && pass === '9140w') {
+                document.getElementById('admin-login-box').style.display = 'none';
+                document.getElementById('admin-settings-content').style.display = 'block';
+                document.getElementById('admin-username').value = '';
+                document.getElementById('admin-password').value = '';
+            } else {
+                alert('خطأ في اسم المستخدم أو كلمة المرور! يرجى المحاولة مرة أخرى.');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-settings-content').style.display = 'none';
+            document.getElementById('admin-login-box').style.display = 'block';
+            switchPage('home-page');
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if(window.event && window.event.currentTarget) {
+                window.event.currentTarget.classList.add('active');
+            } else {
+                const items = document.querySelectorAll('.nav-item');
+                items.forEach(el => {
+                    if(el.getAttribute('onclick').includes(pageId)) el.classList.add('active');
+                });
+            }
+            if(pageId === 'stats-page' && typeof initAndRenderCharts === 'function') {
+                initAndRenderCharts();
+            }
+        }
+
+        function updateImagesPreview() {
+            const logoUrl = document.getElementById('input-logo-url').value.trim();
+            const logoSize = document.getElementById('input-logo-size').value;
+            document.getElementById('logo-size-value').innerText = logoSize + "px";
+            
+            const logoHeader = document.getElementById('logo-preview-header');
+            logoHeader.style.width = logoSize + "px";
+            logoHeader.style.height = logoSize + "px";
+            
+            if(logoUrl !== '') {
+                logoHeader.innerHTML = `<img src="${logoUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+            } else {
+                logoHeader.innerHTML = "شعار المدرسة";
+            }
+
+            const headerBgUrl = document.getElementById('input-header-bg-url').value.trim();
+            const headerBgOpacity = document.getElementById('input-header-bg-opacity').value;
+            document.getElementById('header-bg-opacity-value').innerText = headerBgOpacity;
+            
+            const headerElement = document.getElementById('main-header');
+            if(headerBgUrl !== '') {
+                headerElement.style.setProperty('--header-bg-img', `url('${headerBgUrl}')`);
+                headerElement.style.setProperty('--header-bg-opacity', headerBgOpacity);
+            } else {
+                headerElement.style.setProperty('--header-bg-img', 'none');
+            }
+
+            const directorUrl = document.getElementById('input-director-url').value.trim();
+            const directorSize = document.getElementById('input-director-size').value;
+            document.getElementById('director-size-value').innerText = directorSize + "px";
+            
+            const directorWrapper = document.getElementById('director-img-wrapper-box');
+            directorWrapper.style.flex = `0 0 ${directorSize}px`;
+            directorWrapper.style.height = directorSize + "px";
+            
+            const directorImg = document.getElementById('display-director-img');
+            const directorIcon = document.getElementById('default-director-icon');
+            
+            if(directorUrl !== '') {
+                directorImg.src = directorUrl;
+                directorImg.style.display = 'block';
+                if(directorIcon) directorIcon.style.display = 'none';
+            } else {
+                directorImg.style.display = 'none';
+                if(directorIcon) directorIcon.style.display = 'block';
+            }
+
+            const sourceUrl = document.getElementById('input-source-url').value.trim();
+            const sourceSize = document.getElementById('input-source-size').value;
+            document.getElementById('source-size-value').innerText = sourceSize + "px";
+            
+            const sourceWrapper = document.getElementById('source-img-wrapper-box');
+            sourceWrapper.style.flex = `0 0 ${sourceSize}px`;
+            sourceWrapper.style.height = sourceSize + "px";
+            
+            const sourceImg = document.getElementById('display-source-img');
+            const sourceIcon = document.getElementById('default-source-icon');
+            
+            if(sourceUrl !== '') {
+                sourceImg.src = sourceUrl;
+                sourceImg.style.display = 'block';
+                if(sourceIcon) sourceIcon.style.display = 'none';
+            } else {
+                sourceImg.style.display = 'none';
+                if(sourceIcon) sourceIcon.style.display = 'block';
+            }
+        }
+
+        function parseActivitiesDisplay() {
+            const rawText = document.getElementById('input-activities').value;
+            const lines = rawText.split('\n');
+            let html = '<ul class="activity-list">';
+            lines.forEach(line => {
+                if(line.trim() !== '') html += `<li><i class="fas fa-check" style="color:var(--secondary-color); margin-left: 10px;"></i> ${line}</li>`;
+            });
+            html += '</ul>';
+            document.getElementById('display-activities-content').innerHTML = html;
+        }
+
+        function renderBooks() {
+            const tbody = document.getElementById('books-table-body');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            window.DB_BOOKS.forEach((book, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${book.classification}</strong></td>
+                        <td>${book.title}</td>
+                        <td>${book.category}</td>
+                        <td>${book.author}</td>
+                        <td>${book.date}</td>
+                        <td>
+                            <button class="btn-warning" style="padding:6px 12px; font-size:0.85rem;" onclick="editBook(${index})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-danger" style="padding:6px 12px; font-size:0.85rem;" onclick="deleteBook(${index})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function editBook(index) {
+            const book = window.DB_BOOKS[index];
+            document.getElementById('book-edit-id').value = book.firestoreId || "";
+            document.getElementById('book-category').value = book.category;
+            document.getElementById('book-classification').value = book.classification;
+            document.getElementById('book-title').value = book.title;
+            document.getElementById('book-author').value = book.author;
+            document.getElementById('book-pub-date').value = book.date;
+            document.getElementById('book-summary').value = book.summary;
+            
+            document.getElementById('btn-save-book').innerHTML = 'تحديث البيانات المدخلة <i class="fas fa-save"></i>';
+            document.getElementById('btn-cancel-book-edit').style.display = 'inline-block';
+        }
+
+        function resetBookForm() {
+            document.getElementById('book-form').reset();
+            document.getElementById('book-edit-id').value = "";
+            document.getElementById('btn-save-book').innerHTML = 'حفظ الكتاب الجديد <i class="fas fa-plus"></i>';
+            document.getElementById('btn-cancel-book-edit').style.display = 'none';
+        }
+
+        function handleBookSearch(val) {
+            const suggestionsContainer = document.getElementById('search-suggestions');
+            suggestionsContainer.innerHTML = '';
+            if(val.trim() === '') {
+                suggestionsContainer.style.display = 'none';
+                return;
+            }
+            const matched = window.DB_BOOKS.filter(b => b.title.toLowerCase().includes(val.toLowerCase()));
+            if(matched.length > 0) {
+                matched.forEach(book => {
+                    const div = document.createElement('div');
+                    div.className = 'suggestion-item';
+                    div.innerText = `${book.title} [${book.author}]`;
+                    div.onclick = function() {
+                        document.getElementById('borrow-book-title').value = book.title;
+                        document.getElementById('borrow-book-cat').value = book.category;
+                        document.getElementById('borrow-classification').value = book.classification;
+                        document.getElementById('borrow-author').value = book.author;
+                        suggestionsContainer.style.display = 'none';
+                    };
+                    suggestionsContainer.appendChild(div);
+                });
+                suggestionsContainer.style.display = 'block';
+            } else {
+                suggestionsContainer.style.display = 'none';
+            }
+        }
+
+        function calculateBorrowStatus(borrowDateStr) {
+            const bDate = new Date(borrowDateStr);
+            const currentDate = new Date('2026-06-29');
+            const diffTime = currentDate - bDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const allowedPeriod = 7;
+            const remaining = allowedPeriod - diffDays;
+            
+            let statusBadge = ''; let countdownText = '';
+            if (remaining >= 0) {
+                statusBadge = `<span class="badge badge-success">في الموعد المحدد</span>`;
+                countdownText = `متبقي: ${remaining} أيام`;
+            } else {
+                statusBadge = `<span class="badge badge-danger">يوجد تأخير في التسليم</span>`;
+                countdownText = `منقضية ومتأخرة: ${Math.abs(remaining)} يوم`;
+            }
+            return { badge: statusBadge, countdown: countdownText };
+        }
+
+        function renderBorrows() {
+            const tbody = document.getElementById('borrow-table-body');
+            if(!tbody) return;
+            tbody.innerHTML = '';
+            window.DB_BORROWS.forEach(b => {
+                const status = calculateBorrowStatus(b.borrowDate);
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${b.borrowerName}</strong> <br><small style="color:#64748b;">(${b.borrowerType})</small></td>
+                        <td>${b.bookTitle}</td>
+                        <td>${b.borrowDate}</td>
+                        <td>${status.countdown}</td>
+                        <td>${status.badge}</td>
+                    </tr>
+                `;
+            });
+            buildReturnDropdown();
+        }
+
+        function buildReturnDropdown() {
+            const select = document.getElementById('return-select-borrow');
+            if(select) {
+                select.innerHTML = '<option value="">-- اختر اسم المستعير والكتاب المستعار --</option>';
+                window.DB_BORROWS.forEach((b, index) => {
+                    select.innerHTML += `<option value="${index}">${b.borrowerName} -> كتاب: ${b.bookTitle}</option>`;
+                });
+            }
+        }
+
+        function loadReturnDetails() {
+            const idx = document.getElementById('return-select-borrow').value;
+            const detailsCard = document.getElementById('return-details-card');
+            if(idx === "") {
+                detailsCard.style.display = 'none';
+                return;
+            }
+            const b = window.DB_BORROWS[idx];
+            document.getElementById('ret-name').innerText = b.borrowerName;
+            document.getElementById('ret-book').innerText = b.bookTitle;
+            document.getElementById('ret-date').innerText = b.borrowDate;
+            detailsCard.style.display = 'block';
+        }
+
+        function updateHomeStats() {
+            const counts = { 'العلمية': 0, 'الأدبية': 0, 'التربوية': 0, 'قصص وروايات': 0 };
+            window.DB_BOOKS.forEach(b => {
+                if(counts[b.category] !== undefined) counts[b.category]++;
+            });
+            
+            const homeStatsList = document.getElementById('home-quick-stats-list');
+            if(homeStatsList) {
+                homeStatsList.innerHTML = `
+                    <li><span class="stats-item-title"><i class="fas fa-chart-line" style="color:var(--secondary-color);"></i> قسم الكتب العلمية</span> <strong>${counts['العلمية']} كتب</strong></li>
+                    <li><span class="stats-item-title"><i class="fas fa-chart-pie" style="color:var(--secondary-color);"></i> قسم الكتب الأدبية</span> <strong>${counts['الأدبية']} كتب</strong></li>
+                    <li><span class="stats-item-title"><i class="fas fa-chart-area" style="color:var(--secondary-color);"></i> قسم الدراسات التربوية</span> <strong>${counts['التربوية']} كتب</strong></li>
+                    <li><span class="stats-item-title"><i class="fas fa-signal" style="color:var(--secondary-color);"></i> قصص وروايات عالمية</span> <strong>${counts['قصص وروايات'] || 0} كتب</strong></li>
+                `;
+            }
+
+            const detailedTbody = document.getElementById('stats-table-detailed-body');
+            if(detailedTbody) {
+                detailedTbody.innerHTML = `
+                    <tr><td><strong>قسم الكتب العلمية</strong></td><td><span class="badge badge-success">${counts['العلمية']} كتاب</span></td><td>نشط ومحدث ميكانيكياً</td></tr>
+                    <tr><td><strong>قسم الكتب الأدبية</strong></td><td><span class="badge badge-success">${counts['الأدبية']} كتاب</span></td><td>نشط ومحدث ميكانيكياً</td></tr>
+                    <tr><td><strong>قسم الدراسات التربوية</strong></td><td><span class="badge badge-success">${counts['التربوية']} كتاب</span></td><td>نشط ومحدث ميكانيكياً</td></tr>
+                    <tr><td><strong>قصص وروايات عالمية</strong></td><td><span class="badge badge-success">${counts['قصص وروايات']} كتاب</span></td><td>نشط ومحدث ميكانيكياً</td></tr>
+                `;
+            }
+        }
+
+        function printBooksInventory() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
